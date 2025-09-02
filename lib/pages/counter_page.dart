@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class SecondPage extends StatefulWidget {
-  SecondPage({super.key});
+class CounterPage extends StatefulWidget {
+  CounterPage({super.key});
 
   @override
-  State<SecondPage> createState() => _SecondPageState();
+  State<CounterPage> createState() => _CounterPageState();
 }
 
-class _SecondPageState extends State<SecondPage> {
+class _CounterPageState extends State<CounterPage> {
   int counter = 20;
 
   @override
@@ -21,9 +21,9 @@ class _SecondPageState extends State<SecondPage> {
           children: [
             ElevatedButton(
               onPressed: () {
-              setState(() {
-                counter--;
-              });
+                setState(() {
+                  counter--;
+                });
                 print(counter);
               },
               child: const Text('Decrement -'),
@@ -31,9 +31,9 @@ class _SecondPageState extends State<SecondPage> {
             Text(counter.toString(), style: const TextStyle(fontSize: 24)),
             ElevatedButton(
               onPressed: () {
-              setState(() {
-                counter++;
-              });
+                setState(() {
+                  counter++;
+                });
                 print(counter);
               },
               child: const Text('Increment +'),
