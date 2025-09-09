@@ -14,7 +14,6 @@ class _CounterPageState extends State<CounterPage> {
   Widget build(BuildContext context) {
     print('hello from build');
     return Scaffold(
-      appBar: AppBar(title: const Text('Second page')),
       body: Center(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,

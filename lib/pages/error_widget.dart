@@ -11,7 +11,8 @@ class MyErrorWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.error_outline, color: Colors.red, size: 60),
-            Text('Something Went Wrong '),
+            SizedBox(height: 20),
+            Text('Something Went Wrong !', style: TextStyle(fontSize: 18)),
           ],
         ),
       ),

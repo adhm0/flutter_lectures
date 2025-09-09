@@ -16,26 +16,22 @@ class App extends StatefulWidget {
 
 class _AppState extends State<App> {
   Dio dio = Dio();
-  List<PostModel> posts = [];
   bool isLoading = false;
   bool isError = false;
-  void getData() async {
+  List<PostModel> posts = [];
+  Future<void> getData() async {
     try {
-      setState(() {
-        isLoading = true;
-      });
+      isLoading = true;
+      await Future.delayed(Duration(seconds: 2));
       final response = await dio.get(
         'https://jsonplaceholder.typicode.com/posts',
-        options: Options(headers: {'content-type': 'Application/json'}),
+        options: Options(headers: {'content-type': 'Application-json'}),
       );
 
-      if (response.statusCode! >= 200 && response.statusCode! <= 300) {
-        posts = await (response.data as List)
-            .map((post) => PostModel.fromJson(post))
-            .toList();
-      }
-
-      print(posts[1].title);
+      posts = (response.data as List)
+          .map((post) => PostModel.fromJson(post))
+          .toList();
+      print(posts[0].body);
     } catch (error) {
       setState(() {
         isError = true;
@@ -50,8 +46,9 @@ class _AppState extends State<App> {
 
   @override
   void initState() {
-    super.initState(); // Always call this
-    getData(); // Call your async method here
+    // TODO: implement initState
+    super.initState();
+    getData();
   }
 
   List<Widget> pages = [Home(), LoginPage(), CartPage(), CounterPage()];
@@ -59,47 +56,28 @@ class _AppState extends State<App> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.indigo,
-        foregroundColor: Colors.white,
-        title: Text(
-          'Lecture 5 ',
-          style: TextStyle(
-            fontSize: 24,
-            color: Colors.white,
-            fontStyle: FontStyle.italic,
-          ),
-        ),
-        // centerTitle: true,
-        actions: [
-          IconButton(
-            onPressed: () {
-              print('Hi from button ');
-              getData();
-            },
-            icon: Icon(Icons.refresh),
-          ),
-        ],
-      ),
-
       body: isLoading
           ? Center(child: CircularProgressIndicator())
           : isError
           ? MyErrorWidget()
-          : ListView.builder(
+          : ListView.separated(
+              separatorBuilder: (context, index) =>
+                  Divider(height: 2, color: Colors.grey),
               itemCount: posts.length,
               itemBuilder: (context, index) {
                 return ListTile(
+                  leading: Icon(Icons.person),
+                  trailing: Icon(Icons.more_vert),
+                  onTap: () {},
                   title: Text(posts[index].title!),
-                  subtitle: Text(
-                    posts[index].body!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  subtitle: Text(posts[index].body!),
                 );
               },
             ),
+
+      // Center(child: CircularProgressIndicator.adaptive()),
       backgroundColor: Colors.white,
+
       bottomNavigationBar: Container(
         height: 90,
         child: BottomNavigationBar(
